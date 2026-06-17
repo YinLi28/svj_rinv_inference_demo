@@ -1,0 +1,9 @@
+awkward
+joblib
+matplotlib
+numpy
+pandas
+scikit-learn
+torch
+uproot
+vector
