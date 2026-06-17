@@ -61,11 +61,12 @@ sub_jet_pt, sub_jet_eta, sub_jet_phi, sub_jet_m,
 MET, met_phi
 ```
 
-The script also writes optional diagnostic columns when available:
+The script also writes optional validation columns when available:
 
 - `rinv`: event-level truth estimate from Delphes `Particle.*` branches.
-- `rinv_real`: nominal label parsed from file names like `rinv0p5`.
-- `rinv_analytic`: two-jet analytic estimate.
+- `rinv_real`: nominal sample label parsed from the ROOT file name, for
+  example `rinv0p5 -> 0.5`. This is not read from a Delphes branch and is not
+  an event-by-event truth value.
 
 These optional columns are not required for model inference.
 
@@ -119,8 +120,13 @@ python inference_workflow/plot_predictions.py \
 
 This writes:
 
-- `rinv_prediction_hist.png`
-- `rinv_truth_vs_prediction.png`, if a truth-like column is available.
+- `rinv_prediction_hist.pdf` and `rinv_prediction_hist.png`
+- `rinv_truth_vs_prediction.pdf` and `rinv_truth_vs_prediction.png`, if a
+  truth-like column is available.
+
+The plotting style follows the SVJ paper-release histogram style: normalized
+step histograms, white background, inward ticks on all sides, fixed `rinv`
+bins, and 300 dpi export.
 
 ## Notes
 
